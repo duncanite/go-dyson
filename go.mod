@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/eclipse/paho.mqtt.golang v1.5.2
-	github.com/forkcloser/go-mdns v0.0.0-20261129062630-c657d6892073
+	github.com/forkcloser/go-mdns v0.0.0-20261201235638-ad54446aaf1f
 	github.com/mycophonic/primordium v0.15.1
 )
 
