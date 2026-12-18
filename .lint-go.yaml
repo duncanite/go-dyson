@@ -79,7 +79,7 @@ golangci:
             allow:
               - github.com/mycophonic/primordium
               - github.com/alecthomas/kong
-              - github.com/forkcloser/go-mdns
+              - go.farcloser.world/mdns
               - github.com/eclipse/paho.mqtt.golang
           search:
             # mDNS is the command's: its port is one to a host and belongs
@@ -88,7 +88,7 @@ golangci:
             files:
               - "!**/internal/cli/*.go"
             deny:
-              - pkg: github.com/forkcloser/go-mdns
+              - pkg: go.farcloser.world/mdns
                 desc: the library opens no socket to search; it is lent a Browser
           carrier:
             # Paho is named by package mqtt and its test broker and by

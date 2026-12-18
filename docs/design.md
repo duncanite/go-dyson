@@ -101,7 +101,7 @@ Wi-Fi sticker.
   tests.
 - `dyson/dysontest`: a purifier for tests, on that broker.
 - `cmd/dyson`: the command, over `internal/cli`, which holds the host's mDNS, through
-  [go-mdns](https://github.com/forkcloser/go-mdns), and lends it to the library.
+  [go-mdns](https://github.com/corecloser/go-mdns), and lends it to the library.
 
 ### Decisions
 

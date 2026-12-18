@@ -24,7 +24,7 @@ import (
 	"unicode/utf16"
 
 	"github.com/alecthomas/kong"
-	"github.com/forkcloser/go-mdns/transport"
+	"go.farcloser.world/mdns/transport"
 
 	"github.com/duncanite/go-dyson/dyson"
 	"github.com/duncanite/go-dyson/dyson/account"
