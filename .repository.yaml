@@ -1,0 +1,11 @@
+description: "A Go library and command for Dyson purifiers on the LAN (Pure Cool Link TP02, Pure Hot+Cool HP04) over each purifier's own MQTT broker: state, sensors, fan and heater. No cloud."
+topics:
+  - air-purifier
+  - cli
+  - dyson
+  - go
+  - golang
+  - home-automation
+  - local-control
+  - mqtt
+  - smart-home
