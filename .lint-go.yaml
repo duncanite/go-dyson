@@ -73,11 +73,12 @@ golangci:
         rules:
           main:
             # What the module is built on: the house application toolkit,
-            # the CLI framework and the mDNS library for the command, and
+            # xhttp, the CLI framework and the mDNS library for the command, and
             # the library that carries MQTT's bytes; the rules below keep
             # each of the last two to its place.
             allow:
               - github.com/mycophonic/primordium
+              - go.farcloser.world/xhttp
               - github.com/alecthomas/kong
               - go.farcloser.world/mdns
               - github.com/eclipse/paho.mqtt.golang
