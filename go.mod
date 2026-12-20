@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/eclipse/paho.mqtt.golang v1.5.2
-	github.com/mycophonic/primordium v0.15.2-0.20261220003355-02777f919ef7
+	github.com/mycophonic/primordium v0.15.2-0.20261220031049-65e3ae951910
 	go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c
 	go.farcloser.world/xhttp v0.0.0-20261220000427-34da558d8f3a
 )
