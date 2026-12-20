@@ -23,7 +23,6 @@ package mqtt
 import (
 	"context"
 	"crypto/rand"
-	"crypto/tls"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
@@ -37,6 +36,7 @@ import (
 
 	paho "github.com/eclipse/paho.mqtt.golang"
 	"github.com/eclipse/paho.mqtt.golang/packets"
+	"go.farcloser.world/xhttp"
 )
 
 // Version is a version of the protocol.
@@ -112,8 +112,9 @@ var (
 type Options struct {
 	// Address is the broker's host and port.
 	Address string
-	// TLS, when not nil, has the connection speak TLS under it.
-	TLS *tls.Config
+	// TLS, when not nil, makes the connection, which is then under TLS:
+	// the broker is the one that dialer's posture knows.
+	TLS *xhttp.Dialer
 	// Version is the protocol's version; zero is V311.
 	Version Version
 	// ClientID names the client to the broker; empty is a random one. MQTT
@@ -275,17 +276,14 @@ func settings(ctx context.Context, opts *Options) (*paho.ClientOptions, error) {
 	// The connection is opened here, under Dial's context, and once: the
 	// session is never opened again.
 	settings.SetCustomOpenConnectionFn(func(*url.URL, paho.ClientOptions) (net.Conn, error) {
-		var dialer net.Dialer
+		if secured == nil {
+			var dialer net.Dialer
 
-		raw, err := dialer.DialContext(ctx, "tcp", address)
-		if err != nil || secured == nil {
-			return raw, err //nolint:wrapcheck // the dialer's error says the address and the cause
+			return dialer.DialContext(ctx, "tcp", address)
 		}
 
-		over := tls.Client(raw, named(secured, address))
-		if err = over.HandshakeContext(ctx); err != nil {
-			_ = raw.Close()
-
+		over, err := secured.DialContext(ctx, "tcp", address)
+		if err != nil {
 			return nil, fmt.Errorf("TLS with %s: %w", address, err)
 		}
 
@@ -664,23 +662,4 @@ func (s *Subscription) receive(_ paho.Client, received paho.Message) {
 	case <-s.closed:
 	case <-s.conn.done:
 	}
-}
-
-// named is a TLS configuration that verifies the broker under its
-// address's host when it names no server and does verify: crypto/tls
-// refuses one that does neither.
-func named(config *tls.Config, address string) *tls.Config {
-	if config.ServerName != "" || config.InsecureSkipVerify {
-		return config
-	}
-
-	host, _, err := net.SplitHostPort(address)
-	if err != nil {
-		return config
-	}
-
-	config = config.Clone()
-	config.ServerName = host
-
-	return config
 }

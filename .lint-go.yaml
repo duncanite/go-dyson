@@ -73,9 +73,10 @@ golangci:
         rules:
           main:
             # What the module is built on: the house application toolkit,
-            # xhttp, the CLI framework and the mDNS library for the command, and
-            # the library that carries MQTT's bytes; the rules below keep
-            # each of the last two to its place.
+            # the CLI framework and the mDNS library for the command, xhttp
+            # for the command and for MQTT under TLS, and the library that
+            # carries MQTT's bytes; the rules below keep the mDNS library
+            # and that one to their place.
             allow:
               - github.com/mycophonic/primordium
               - go.farcloser.world/xhttp

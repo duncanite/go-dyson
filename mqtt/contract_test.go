@@ -45,6 +45,8 @@ import (
 	"testing"
 	"time"
 
+	"go.farcloser.world/xhttp"
+
 	"github.com/duncanite/go-dyson/mqtt"
 	"github.com/duncanite/go-dyson/mqtt/mqtttest"
 )
@@ -705,9 +707,8 @@ func TestGivenUpAndTakenAgain(t *testing.T) {
 	}
 }
 
-// TestTLS: under a TLS configuration that names no server, the broker's
-// certificate is verified for its address's host; one that trusts nobody
-// is refused.
+// TestTLS: under a dialer, the broker's certificate is verified for its
+// address's host; a dialer that trusts nobody refuses it.
 func TestTLS(t *testing.T) {
 	t.Parallel()
 
@@ -715,8 +716,11 @@ func TestTLS(t *testing.T) {
 	issued := httptest.NewTLSServer(http.NotFoundHandler())
 	t.Cleanup(issued.Close)
 
-	trusting := &tls.Config{RootCAs: x509.NewCertPool(), MinVersion: tls.VersionTLS12}
-	trusting.RootCAs.AddCert(issued.Certificate())
+	roots := x509.NewCertPool()
+	roots.AddCert(issued.Certificate())
+
+	trusting := xhttp.NewDialer(xhttp.Config{Roots: roots, Certificates: xhttp.AnyKeys})
+	trustless := xhttp.NewDialer(xhttp.Config{Roots: x509.NewCertPool(), Certificates: xhttp.AnyKeys})
 
 	// A server that does the handshake and hangs up: it speaks no MQTT,
 	// and the handshake is what is seen.
@@ -749,12 +753,12 @@ func TestTLS(t *testing.T) {
 	address := server.Addr().String()
 
 	_, err = mqtt.Dial(soon(t), mqtt.Options{Address: address, TLS: trusting})
-	if err == nil || strings.Contains(err.Error(), "ServerName") || strings.Contains(err.Error(), "certificate") {
+	if err == nil || strings.Contains(err.Error(), "TLS with") {
 		t.Errorf("Dial of a TLS server it trusts, that speaks no MQTT = %v; want the handshake done", err)
 	}
 
-	_, err = mqtt.Dial(soon(t), mqtt.Options{Address: address, TLS: &tls.Config{MinVersion: tls.VersionTLS12}})
-	if err == nil || !strings.Contains(err.Error(), "certificate") {
+	_, err = mqtt.Dial(soon(t), mqtt.Options{Address: address, TLS: trustless})
+	if _, unknown := errors.AsType[x509.UnknownAuthorityError](err); !unknown {
 		t.Errorf("Dial of a TLS server it does not trust = %v, want its certificate refused", err)
 	}
 }
