@@ -38,8 +38,8 @@ go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17 h1:iF+8VM4c8OZj
 go.farcloser.world/filesystem v0.0.0-20261221025635-c320308c7e17/go.mod h1:Vp0aB3SmkdVXyOQlYTw4wL7lPsYlUdpjm3peXaYUPD8=
 go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9 h1:K9XoT9YQyCVlVmuUIn5QHKE+XQWyfqSBDwj32De7UuA=
 go.farcloser.world/integrity v0.0.0-20261221013456-0a39156ab8e9/go.mod h1:uI0z0XgMsTEl9lbUcPwwaLPPWNFXcwIdEkFvgYM9gZc=
-go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c h1:BTxSNrkXyqVcURkAHBqa2MLTiRDFpKstDF7zDuwD8e0=
-go.farcloser.world/mdns v0.0.0-20261219205612-c6ac7a8cc43c/go.mod h1:pMlv6fSbusUWKoHIdSYmFJ2W4djzO8+ch6jCvVfgG1Q=
+go.farcloser.world/mdns v0.0.0-20261221050207-3e6b8accb2d1 h1:PS4JVqbr+DsrSY7mBXDMUt7rN9rADjMa12k38w3WgIk=
+go.farcloser.world/mdns v0.0.0-20261221050207-3e6b8accb2d1/go.mod h1:pMlv6fSbusUWKoHIdSYmFJ2W4djzO8+ch6jCvVfgG1Q=
 go.farcloser.world/xhttp v0.0.0-20261221060525-3d2f213b33b1 h1:QczHpdypQU17TRt2B5ObV7A67P1PcgRRu7UD4rp+wZY=
 go.farcloser.world/xhttp v0.0.0-20261221060525-3d2f213b33b1/go.mod h1:b0IIgQsL8bq0nyHIsTdBggt1Zfie4cf700XwB2/lcDk=
 go.farcloser.world/xos v1.0.0-rc.1.0.20261218050319-7dc9f40d7bf6 h1:5E/PO6V44dIBLNAzKO/qmkMmcLF0qlcZc5T8k2j1sNg=
