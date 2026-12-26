@@ -5,7 +5,7 @@ go 1.27.0
 require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/eclipse/paho.mqtt.golang v1.5.2
-	github.com/mycophonic/primordium v0.15.2-0.20261226022006-8ae5c5801783
+	github.com/mycophonic/primordium v0.15.2-0.20261226044307-ced5ad3fae8a
 	go.farcloser.world/mdns v0.1.0
 	go.farcloser.world/xhttp v0.1.0
 )
@@ -16,9 +16,9 @@ require (
 	github.com/lmittmann/tint v1.2.1 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	go.farcloser.world/blake3/v2 v2.0.0-rc.6 // indirect
-	go.farcloser.world/filesystem v0.1.0 // indirect
+	go.farcloser.world/filesystem v0.2.0 // indirect
 	go.farcloser.world/integrity v1.0.0-rc.1 // indirect
-	go.farcloser.world/xos v1.0.0-rc.2 // indirect
+	go.farcloser.world/xos v1.0.0-rc.3 // indirect
 	golang.org/x/crypto v0.62.0 // indirect
 	golang.org/x/net v0.65.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
