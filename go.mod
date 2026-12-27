@@ -7,7 +7,7 @@ require (
 	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/mycophonic/primordium v0.15.2-0.20261226183617-a7531475055f
 	go.farcloser.world/mdns v0.1.0
-	go.farcloser.world/xhttp v0.1.0
+	go.farcloser.world/xhttp v0.2.0
 )
 
 require (
